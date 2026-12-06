@@ -1,0 +1,8 @@
+# SR latch built on one LATCH cell — memory from a single primitive.
+# While en = 1 the latch is transparent: s sets, r resets, both low holds.
+# While en = 0 the output is frozen no matter what s and r do.
+input s r en
+output q
+
+d = s | (q & !r)
+q = latch(d, en)

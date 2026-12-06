@@ -1,0 +1,60 @@
+{
+  "name": "sr_latch",
+  "cases": [
+    {
+      "name": "set-hold-reset-freeze",
+      "steps": [
+        {
+          "inputs": {
+            "s": 1,
+            "r": 0,
+            "en": 1
+          },
+          "expect": {
+            "q": 1
+          }
+        },
+        {
+          "inputs": {
+            "s": 0,
+            "r": 0,
+            "en": 1
+          },
+          "expect": {
+            "q": 1
+          }
+        },
+        {
+          "inputs": {
+            "s": 0,
+            "r": 1,
+            "en": 1
+          },
+          "expect": {
+            "q": 0
+          }
+        },
+        {
+          "inputs": {
+            "s": 1,
+            "r": 0,
+            "en": 0
+          },
+          "expect": {
+            "q": 0
+          }
+        },
+        {
+          "inputs": {
+            "s": 1,
+            "r": 0,
+            "en": 1
+          },
+          "expect": {
+            "q": 1
+          }
+        }
+      ]
+    }
+  ]
+}

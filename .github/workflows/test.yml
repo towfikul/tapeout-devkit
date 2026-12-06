@@ -1,0 +1,20 @@
+name: circuit-tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and test every example circuit
+        run: |
+          set -e
+          mkdir -p build
+          for n in half_adder full_adder adder4 sr_latch; do
+            python3 devkit.py compile examples/$n.ns -o build/$n.json
+            python3 devkit.py test build/$n.json tests/$n.json
+          done

@@ -1,0 +1,7 @@
+# Full adder — two half adders and an OR.
+input a b cin
+output sum cout
+
+t = a ^ b
+sum = t ^ cin
+cout = (a & b) | (t & cin)

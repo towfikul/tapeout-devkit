@@ -1,0 +1,49 @@
+{
+  "name": "half_adder",
+  "cases": [
+    {
+      "name": "0+0",
+      "inputs": {
+        "a": 0,
+        "b": 0
+      },
+      "expect": {
+        "sum": 0,
+        "carry": 0
+      }
+    },
+    {
+      "name": "0+1",
+      "inputs": {
+        "a": 0,
+        "b": 1
+      },
+      "expect": {
+        "sum": 1,
+        "carry": 0
+      }
+    },
+    {
+      "name": "1+0",
+      "inputs": {
+        "a": 1,
+        "b": 0
+      },
+      "expect": {
+        "sum": 1,
+        "carry": 0
+      }
+    },
+    {
+      "name": "1+1",
+      "inputs": {
+        "a": 1,
+        "b": 1
+      },
+      "expect": {
+        "sum": 0,
+        "carry": 1
+      }
+    }
+  ]
+}

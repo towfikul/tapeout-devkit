@@ -1,0 +1,6 @@
+# Half adder — the "hello world" of circuit design.
+input a b
+output sum carry
+
+sum = a ^ b
+carry = a & b
