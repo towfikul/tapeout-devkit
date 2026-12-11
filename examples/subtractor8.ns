@@ -1,0 +1,58 @@
+# 8-bit subtractor with borrow-in, built on the TapeOut DevKit (NANDscript).
+#
+# Proven function of TapeCode-Test1 #683 (X Layer, TapeRelay):
+#   Out = A - B - borrow, A = I0-I7, B = I8-I15, borrow-in = I16,
+#   9-bit two's-complement output. On-chain #683 netlist: 100 NAND,
+#   0 LATCH, 17 inputs, 9 outputs,
+#   fingerprint 0xd65170e741545467fda3c15288f6000521f0ba9b4c15cf1136b2f9df3ba47bb6.
+#
+# Construction: A - B - bin = A + ~B + (1 - bin), a ripple-carry adder.
+# The 9th output bit (bout) is 1 exactly when the result is negative
+# (A < B + bin), i.e. NOT the final carry-out.
+# Bits are LSB-first: a0 is the 1s place.
+input a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 bin
+output s0 s1 s2 s3 s4 s5 s6 s7 bout
+
+nb0 = !b0
+nb1 = !b1
+nb2 = !b2
+nb3 = !b3
+nb4 = !b4
+nb5 = !b5
+nb6 = !b6
+nb7 = !b7
+c0 = !bin
+
+t0 = a0 ^ nb0
+s0 = t0 ^ c0
+c1 = (a0 & nb0) | (t0 & c0)
+
+t1 = a1 ^ nb1
+s1 = t1 ^ c1
+c2 = (a1 & nb1) | (t1 & c1)
+
+t2 = a2 ^ nb2
+s2 = t2 ^ c2
+c3 = (a2 & nb2) | (t2 & c2)
+
+t3 = a3 ^ nb3
+s3 = t3 ^ c3
+c4 = (a3 & nb3) | (t3 & c3)
+
+t4 = a4 ^ nb4
+s4 = t4 ^ c4
+c5 = (a4 & nb4) | (t4 & c4)
+
+t5 = a5 ^ nb5
+s5 = t5 ^ c5
+c6 = (a5 & nb5) | (t5 & c5)
+
+t6 = a6 ^ nb6
+s6 = t6 ^ c6
+c7 = (a6 & nb6) | (t6 & c6)
+
+t7 = a7 ^ nb7
+s7 = t7 ^ c7
+c8 = (a7 & nb7) | (t7 & c7)
+
+bout = !c8
